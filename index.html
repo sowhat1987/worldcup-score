@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2026 월드컵 대한민국 스코어 예측왕</title>
+
+<style>
+body {
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background:#f4f6f8;
+    margin:0;
+    padding:20px;
+}
+
+.container {
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align:center;
+}
+
+.match {
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    margin:20px 0;
+}
+
+input {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    box-sizing:border-box;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.score-box {
+    display:flex;
+    gap:10px;
+}
+
+.score-box input {
+    text-align:center;
+}
+
+button {
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border:0;
+    border-radius:8px;
+    background:#0066cc;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover {
+    opacity:0.9;
+}
+
+.card {
+    background:#f8f9fa;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+}
+
+.rank {
+    font-weight:bold;
+}
+
+.correct {
+    background:#fff3cd;
+    padding:15px;
+    border-radius:10px;
+}
+
+.small {
+    color:#777;
+    font-size:13px;
+}
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>🇰🇷 2026 월드컵<br>대한민국 스코어 예측왕</h1>
+
+<div class="match">
+대한민국 🇰🇷 vs 상대팀
+</div>
+
+
+<h3>⚽ 나의 예측</h3>
+
+<input id="name" placeholder="이름 입력">
+
+<div class="score-box">
+<input id="kor" type="number" min="0" placeholder="대한민국">
+<input id="opp" type="number" min="0" placeholder="상대팀">
+</div>
+
+<button onclick="submitPrediction()">
+예측 제출 (10,000원)
+</button>
+
+
+
+<h3>📊 현재 예측 현황</h3>
+
+<div id="list"></div>
+
+
+<h3>🔥 가장 많이 나온 예상</h3>
+
+<div class="card" id="popular">
+아직 데이터 없음
+</div>
+
+
+
+<hr>
+
+
+<h3>🔒 관리자 결과 입력</h3>
+
+<div class="small">
+경기 종료 후 실제 스코어 입력
+</div>
+
+
+<div class="score-box">
+
+<input id="realKor" type="number" placeholder="대한민국 실제">
+
+<input id="realOpp" type="number" placeholder="상대 실제">
+
+</div>
+
+
+<button onclick="checkResult()">
+정답 확인
+</button>
+
+
+<div id="winner"></div>
+
+
+</div>
+
+
+<script>
+
+
+let predictions = JSON.parse(
+    localStorage.getItem("predictions") || "[]"
+);
+
+
+
+function submitPrediction(){
+
+    let name =
+    document.getElementById("name").value;
+
+    let kor =
+    document.getElementById("kor").value;
+
+    let opp =
+    document.getElementById("opp").value;
+
+
+    if(!name || kor==="" || opp===""){
+        alert("이름과 스코어를 입력해주세요.");
+        return;
+    }
+
+
+    predictions.push({
+        name:name,
+        score:`${kor}:${opp}`
+    });
+
+
+    localStorage.setItem(
+        "predictions",
+        JSON.stringify(predictions)
+    );
+
+
+    alert("예측 완료!");
+
+    render();
+
+}
+
+
+
+function render(){
+
+    let list =
+    document.getElementById("list");
+
+
+    list.innerHTML="";
+
+
+    predictions.forEach(p=>{
+
+        list.innerHTML +=
+        `
+        <div class="card">
+        ${p.name}
+        <strong>${p.score}</strong>
+        </div>
+        `;
+
+    });
+
+
+
+    if(predictions.length){
+
+        let count={};
+
+
+        predictions.forEach(p=>{
+            count[p.score]=(count[p.score]||0)+1;
+        });
+
+
+        let popular =
+        Object.keys(count)
+        .sort((a,b)=>count[b]-count[a])[0];
+
+
+        document.getElementById("popular")
+        .innerHTML=
+        `
+        🥇 ${popular}
+        <br>
+        ${count[popular]}명 예상
+        `;
+
+    }
+
+}
+
+
+
+function checkResult(){
+
+    let kor =
+    document.getElementById("realKor").value;
+
+    let opp =
+    document.getElementById("realOpp").value;
+
+
+    if(kor==="" || opp===""){
+        alert("실제 결과 입력");
+        return;
+    }
+
+
+    let result =
+    `${kor}:${opp}`;
+
+
+    let winners =
+    predictions.filter(
+        p=>p.score===result
+    );
+
+
+    let box =
+    document.getElementById("winner");
+
+
+    if(winners.length){
+
+        box.innerHTML=
+        `
+        <div class="correct">
+        🎉 정확한 스코어 적중자<br><br>
+
+        ${
+        winners.map(w=>w.name).join(", ")
+        }
+
+        <br><br>
+        상금:
+        ${(predictions.length*10000/winners.length).toLocaleString()}
+        원씩 지급
+        </div>
+        `;
+
+    }else{
+
+        box.innerHTML=
+        `
+        <div class="card">
+        😢 적중자가 없습니다.
+        </div>
+        `;
+
+    }
+
+}
+
+
+
+render();
+
+
+</script>
+
+</body>
+</html>
