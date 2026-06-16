@@ -1,95 +1,89 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>2026 월드컵 대한민국 스코어 예측왕</title>
 
+
 <style>
-body {
-    font-family: Arial, "Noto Sans KR", sans-serif;
-    background:#f4f6f8;
-    margin:0;
-    padding:20px;
+
+body{
+font-family:"Noto Sans KR",Arial,sans-serif;
+background:#f3f5f7;
+padding:20px;
 }
 
-.container {
-    max-width:700px;
-    margin:auto;
-    background:white;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 3px 15px rgba(0,0,0,0.1);
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 15px rgba(0,0,0,.1);
 }
 
-h1 {
-    text-align:center;
+
+h1{
+text-align:center;
 }
 
-.match {
-    text-align:center;
-    font-size:22px;
-    font-weight:bold;
-    margin:20px 0;
+
+.match{
+text-align:center;
+font-size:22px;
+font-weight:bold;
+margin:25px 0;
 }
 
-input {
-    width:100%;
-    padding:12px;
-    margin:8px 0;
-    box-sizing:border-box;
-    border:1px solid #ddd;
-    border-radius:8px;
-    font-size:16px;
+
+input{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:16px;
+box-sizing:border-box;
 }
 
-.score-box {
-    display:flex;
-    gap:10px;
+
+.score{
+display:flex;
+gap:10px;
 }
 
-.score-box input {
-    text-align:center;
+
+button{
+width:100%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:#0066cc;
+color:white;
+font-size:16px;
+cursor:pointer;
 }
 
-button {
-    width:100%;
-    padding:14px;
-    margin-top:10px;
-    border:0;
-    border-radius:8px;
-    background:#0066cc;
-    color:white;
-    font-size:16px;
-    cursor:pointer;
+
+.card{
+background:#f8f9fa;
+padding:12px;
+margin:8px 0;
+border-radius:8px;
 }
 
-button:hover {
-    opacity:0.9;
+
+.highlight{
+background:#fff3cd;
+padding:15px;
+border-radius:10px;
 }
 
-.card {
-    background:#f8f9fa;
-    padding:15px;
-    margin-top:15px;
-    border-radius:10px;
-}
 
-.rank {
-    font-weight:bold;
-}
-
-.correct {
-    background:#fff3cd;
-    padding:15px;
-    border-radius:10px;
-}
-
-.small {
-    color:#777;
-    font-size:13px;
-}
 </style>
 
 </head>
@@ -97,39 +91,68 @@ button:hover {
 
 <body>
 
+
 <div class="container">
 
-<h1>🇰🇷 2026 월드컵<br>대한민국 스코어 예측왕</h1>
+
+<h1>
+🇰🇷 2026 월드컵<br>
+대한민국 스코어 예측왕
+</h1>
+
 
 <div class="match">
-대한민국 🇰🇷 vs 상대팀
+대한민국 🇰🇷 VS 상대팀
 </div>
 
 
-<h3>⚽ 나의 예측</h3>
 
-<input id="name" placeholder="이름 입력">
+<h3>⚽ 내 예측</h3>
 
-<div class="score-box">
-<input id="kor" type="number" min="0" placeholder="대한민국">
-<input id="opp" type="number" min="0" placeholder="상대팀">
+
+<input id="name" placeholder="이름">
+
+
+<div class="score">
+
+<input id="korea"
+type="number"
+min="0"
+placeholder="대한민국">
+
+
+<input id="opponent"
+type="number"
+min="0"
+placeholder="상대팀">
+
 </div>
+
+
 
 <button onclick="submitPrediction()">
-예측 제출 (10,000원)
+💰 예측 제출 (10,000원)
 </button>
 
 
 
-<h3>📊 현재 예측 현황</h3>
+<h3>
+📊 전체 예측 현황
+</h3>
 
-<div id="list"></div>
+
+<div id="list">
+불러오는 중...
+</div>
 
 
-<h3>🔥 가장 많이 나온 예상</h3>
+<h3>
+🔥 가장 많이 나온 스코어
+</h3>
 
-<div class="card" id="popular">
-아직 데이터 없음
+
+<div class="highlight" id="popular">
+-
 </div>
 
 
@@ -137,24 +160,28 @@ button:hover {
 <hr>
 
 
-<h3>🔒 관리자 결과 입력</h3>
-
-<div class="small">
-경기 종료 후 실제 스코어 입력
-</div>
+<h3>
+🔒 관리자 결과 입력
+</h3>
 
 
-<div class="score-box">
+<div class="score">
 
-<input id="realKor" type="number" placeholder="대한민국 실제">
 
-<input id="realOpp" type="number" placeholder="상대 실제">
+<input id="realKorea"
+type="number"
+placeholder="실제 한국">
+
+
+<input id="realOpponent"
+type="number"
+placeholder="실제 상대">
 
 </div>
 
 
 <button onclick="checkResult()">
-정답 확인
+🏆 적중자 확인
 </button>
 
 
@@ -164,171 +191,287 @@ button:hover {
 </div>
 
 
+
+
 <script>
 
 
-let predictions = JSON.parse(
-    localStorage.getItem("predictions") || "[]"
-);
+const API_URL =
+"https://script.google.com/macros/s/AKfycbzieuG-n1uhVvVkwMUcYpcqFiP9DieeuRcVl3XT4KX-GpqqVCHv3toEVHEOV-al_idpWQ/exec";
 
 
+
+
+
+// 제출
 
 function submitPrediction(){
 
-    let name =
-    document.getElementById("name").value;
 
-    let kor =
-    document.getElementById("kor").value;
-
-    let opp =
-    document.getElementById("opp").value;
+const name =
+document.getElementById("name").value;
 
 
-    if(!name || kor==="" || opp===""){
-        alert("이름과 스코어를 입력해주세요.");
-        return;
-    }
+const korea =
+document.getElementById("korea").value;
 
 
-    predictions.push({
-        name:name,
-        score:`${kor}:${opp}`
-    });
+const opponent =
+document.getElementById("opponent").value;
 
 
-    localStorage.setItem(
-        "predictions",
-        JSON.stringify(predictions)
-    );
 
+if(!name || korea==="" || opponent===""){
 
-    alert("예측 완료!");
+alert("이름과 스코어를 입력해주세요.");
 
-    render();
+return;
 
 }
 
 
 
-function render(){
+fetch(API_URL,{
 
-    let list =
-    document.getElementById("list");
+method:"POST",
 
+body:JSON.stringify({
 
-    list.innerHTML="";
+name:name,
 
+korea:korea,
 
-    predictions.forEach(p=>{
+opponent:opponent
 
-        list.innerHTML +=
-        `
-        <div class="card">
-        ${p.name}
-        <strong>${p.score}</strong>
-        </div>
-        `;
-
-    });
+})
 
 
+})
 
-    if(predictions.length){
+.then(()=>{
 
-        let count={};
+alert("예측 완료!");
 
+loadData();
 
-        predictions.forEach(p=>{
-            count[p.score]=(count[p.score]||0)+1;
-        });
-
-
-        let popular =
-        Object.keys(count)
-        .sort((a,b)=>count[b]-count[a])[0];
+});
 
 
-        document.getElementById("popular")
-        .innerHTML=
-        `
-        🥇 ${popular}
-        <br>
-        ${count[popular]}명 예상
-        `;
-
-    }
 
 }
 
+
+
+
+// 데이터 불러오기
+
+
+function loadData(){
+
+
+fetch(API_URL)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+
+let html="";
+
+let scores={};
+
+
+
+data.slice(1).forEach(row=>{
+
+
+let score =
+row[1]+":"+row[2];
+
+
+html += `
+
+<div class="card">
+
+${row[0]}
+&nbsp;&nbsp;
+
+<strong>
+${score}
+</strong>
+
+</div>
+
+`;
+
+
+
+scores[score]=(scores[score]||0)+1;
+
+
+
+});
+
+
+
+document.getElementById("list")
+.innerHTML =
+html || "아직 제출자가 없습니다.";
+
+
+
+
+let maxScore="-";
+
+let max=0;
+
+
+for(let s in scores){
+
+if(scores[s]>max){
+
+max=scores[s];
+
+maxScore=s;
+
+}
+
+}
+
+
+
+if(maxScore!="-"){
+
+document.getElementById("popular")
+.innerHTML=
+
+`
+🥇 ${maxScore}
+<br>
+${max}명 예상
+`;
+
+}
+
+
+
+});
+
+
+}
+
+
+
+
+
+// 결과 확인
 
 
 function checkResult(){
 
-    let kor =
-    document.getElementById("realKor").value;
 
-    let opp =
-    document.getElementById("realOpp").value;
+let result =
 
+document.getElementById("realKorea").value
 
-    if(kor==="" || opp===""){
-        alert("실제 결과 입력");
-        return;
-    }
++":"+
+
+document.getElementById("realOpponent").value;
 
 
-    let result =
-    `${kor}:${opp}`;
+
+fetch(API_URL)
+
+.then(res=>res.json())
+
+.then(data=>{
 
 
-    let winners =
-    predictions.filter(
-        p=>p.score===result
-    );
+let winners=[];
 
 
-    let box =
-    document.getElementById("winner");
+
+data.slice(1).forEach(row=>{
 
 
-    if(winners.length){
+if(row[1]+":"+row[2]===result){
 
-        box.innerHTML=
-        `
-        <div class="correct">
-        🎉 정확한 스코어 적중자<br><br>
+winners.push(row[0]);
 
-        ${
-        winners.map(w=>w.name).join(", ")
-        }
+}
 
-        <br><br>
-        상금:
-        ${(predictions.length*10000/winners.length).toLocaleString()}
-        원씩 지급
-        </div>
-        `;
 
-    }else{
+});
 
-        box.innerHTML=
-        `
-        <div class="card">
-        😢 적중자가 없습니다.
-        </div>
-        `;
 
-    }
+
+if(winners.length){
+
+
+document.getElementById("winner")
+.innerHTML=
+
+`
+
+<div class="highlight">
+
+🎉 정확한 스코어 적중자
+
+<br><br>
+
+${winners.join(", ")}
+
+<br><br>
+
+총 상금:
+
+${(data.length-1)*10000}
+
+원
+
+<br>
+
+1인당:
+
+${Math.floor((data.length-1)*10000/winners.length)}
+원
+
+</div>
+
+`;
+
+
+}else{
+
+
+document.getElementById("winner")
+.innerHTML=
+
+`
+<div class="card">
+
+😢 적중자가 없습니다.
+
+</div>
+`;
+
+}
+
+
+});
+
 
 }
 
 
 
-render();
+
+
+loadData();
 
 
 </script>
+
 
 </body>
 </html>
